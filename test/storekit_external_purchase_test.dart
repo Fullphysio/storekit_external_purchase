@@ -49,6 +49,9 @@ class MockStorekitExternalPurchasePlatform
     requestAgeRangeCallCount++;
     return const AgeRangeShared(lowerBound: 18);
   }
+
+  @override
+  Future<String> appTransactionEnvironment() async => 'Sandbox';
 }
 
 class MockStorekitExternalPurchasePlatformNull
@@ -59,6 +62,9 @@ class MockStorekitExternalPurchasePlatformNull
 
   @override
   Future<bool> isEligible() => Future.value(false);
+
+  @override
+  Future<String> appTransactionEnvironment() => Future.value('Production');
 
   @override
   Future<bool> canMakePayments() => Future.value(false);

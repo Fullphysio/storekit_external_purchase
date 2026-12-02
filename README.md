@@ -12,6 +12,9 @@ iOS only. Supports Swift Package Manager and CocoaPods.
 | `canMakePayments()` | `AppStore.canMakePayments` | 15 |
 | `getCountryCode()` | `Storefront.current?.countryCode` (alpha-3) | 15 |
 | `requestAgeRange(List<int>)` | `AgeRangeService.requestAgeRange(ageGates:_:_:in:)` | 26 |
+| `appTransactionEnvironment()` | `AppTransaction.shared` `.environment` (`Production`, `Sandbox`, `Xcode`) | 16 |
+
+`appTransactionEnvironment()` returns `Sandbox` for TestFlight and App Review builds and `Production` for the App Store. Send it to your remote config, for example as a Firebase Remote Config custom signal, to turn the external option on for testers and the reviewer without changing it for App Store users.
 
 Below the minimum, calls throw a `PlatformException` with code `UNSUPPORTED_API` (`getCountryCode` returns `null`).
 

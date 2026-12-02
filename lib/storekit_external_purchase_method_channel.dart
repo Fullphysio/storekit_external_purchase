@@ -25,6 +25,20 @@ class MethodChannelStorekitExternalPurchase
   }
 
   @override
+  Future<String> appTransactionEnvironment() async {
+    final environment = await methodChannel.invokeMethod<String>(
+      'appTransactionEnvironment',
+    );
+    if (environment == null) {
+      throw PlatformException(
+        code: 'APP_TRANSACTION_FAILED',
+        message: 'StoreKit returned no AppTransaction environment',
+      );
+    }
+    return environment;
+  }
+
+  @override
   Future<bool> canMakePayments() async {
     final result = await methodChannel.invokeMethod<bool>('canMakePayments');
     return result ?? false;
