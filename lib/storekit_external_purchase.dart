@@ -30,6 +30,16 @@ class StorekitExternalPurchase {
     return StorekitExternalPurchasePlatform.instance.isEligible();
   }
 
+  /// Where this copy of the app comes from, as StoreKit's
+  /// `AppTransaction.environment` raw value (iOS 16+): `Production` for the
+  /// App Store, `Sandbox` for TestFlight and App Review, `Xcode` for a local
+  /// build. Throws `UNSUPPORTED_API` below iOS 16 and `APP_TRANSACTION_FAILED`
+  /// when StoreKit cannot load the app transaction.
+  Future<String> appTransactionEnvironment() {
+    return StorekitExternalPurchasePlatform.instance
+        .appTransactionEnvironment();
+  }
+
   /// Whether the person is allowed to make payments
   /// (`AppStore.canMakePayments`, iOS 15+).
   Future<bool> canMakePayments() {

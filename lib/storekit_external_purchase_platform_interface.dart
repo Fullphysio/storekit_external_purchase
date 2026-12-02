@@ -196,4 +196,10 @@ abstract class StorekitExternalPurchasePlatform extends PlatformInterface {
   Future<AgeRangeResponse> requestAgeRange(List<int> ageGates) {
     throw UnimplementedError('requestAgeRange() has not been implemented.');
   }
+
+  Future<String> appTransactionEnvironment() {
+    throw UnimplementedError(
+      'appTransactionEnvironment() has not been implemented.',
+    );
+  }
 }

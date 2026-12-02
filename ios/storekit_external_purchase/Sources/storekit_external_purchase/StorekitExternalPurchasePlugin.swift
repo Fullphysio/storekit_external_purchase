@@ -19,6 +19,21 @@ public class StorekitExternalPurchasePlugin: NSObject, FlutterPlugin {
       Task {
         result(await Storefront.current?.countryCode)
       }
+    case "appTransactionEnvironment":
+      guard #available(iOS 16.0, *) else {
+        result(Self.unsupported("iOS 16.0"))
+        return
+      }
+      Task {
+        do {
+          switch try await AppTransaction.shared {
+          case .verified(let transaction), .unverified(let transaction, _):
+            result(transaction.environment.rawValue)
+          }
+        } catch {
+          result(FlutterError(code: "APP_TRANSACTION_FAILED", message: "Failed to load the app transaction", details: error.localizedDescription))
+        }
+      }
     case "canMakePayments":
       guard #available(iOS 15.0, *) else {
         result(Self.unsupported("iOS 15.0"))
